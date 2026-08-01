@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2a4d"/>
+      <stop offset="1" stop-color="#3b2d5e"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd60a"/>
+      <stop offset="1" stop-color="#ff9f0a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- macOS rounded-square canvas -->
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="6"/>
+
+  <!-- dial track -->
+  <circle cx="512" cy="512" r="250" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="56"/>
+  <!-- remaining arc: ~65% of the day left -->
+  <circle cx="512" cy="512" r="250" fill="none" stroke="url(#arc)" stroke-width="56" stroke-linecap="round"
+          stroke-dasharray="1021 1571" transform="rotate(-90 512 512)"/>
+  <!-- sun at the top of the dial -->
+  <circle cx="512" cy="262" r="58" fill="#ffd60a"/>
+  <circle cx="512" cy="262" r="58" fill="none" stroke="#1c2a4d" stroke-width="10"/>
+</svg>
