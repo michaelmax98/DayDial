@@ -7,7 +7,7 @@
     <img src="docs/download-button.svg" width="232" alt="Download for macOS (DMG)">
   </a>
   <br>
-  <sub>Direct download · macOS 13+ · free &amp; open source · <a href="https://github.com/michaelmax98/DayDial/releases/latest">all releases</a></sub>
+  <sub>Direct download · macOS 13+ · free &amp; open source · <a href="https://github.com/michaelmax98/DayDial/releases/latest">all releases</a> · <a href="https://buymeacoffee.com/michaelmaxwell">☕ buy me a coffee</a></sub>
 </p>
 
 [![Latest release](https://img.shields.io/github/v/release/michaelmax98/DayDial?label=latest&color=2ea44f)](https://github.com/michaelmax98/DayDial/releases/latest)
@@ -43,6 +43,10 @@ swift run -c release      # run it directly
 ```
 
 Releases are built by GitHub Actions: the release workflow compiles on a macOS runner, packages the DMG, and publishes it with a stable-named `DayDial.dmg` so the download button always serves the newest version.
+
+## Support
+
+Free and open source. If it earns a spot in your menu bar, you can [buy me a coffee](https://buymeacoffee.com/michaelmaxwell) ☕
 
 ## License
 
