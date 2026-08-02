@@ -61,6 +61,17 @@ struct DialGlyph: View {
             return "\(Int((min(1, max(0, fractionRemaining)) * 100).rounded()))%"
         }
     }
+
+    /// Everything that affects the rendered pixels, cheap to compare. The
+    /// ring angle is quantized to 1/300th — invisibly small at 13 pt — and
+    /// the accent color band is keyed separately, so the glyph re-renders a
+    /// handful of times an hour instead of every second.
+    var cacheKey: String {
+        let clamped = max(0, min(1, fractionRemaining))
+        let ringStep = Int((clamped * 300).rounded())
+        let band = fractionRemaining <= 0 ? 0 : (fractionRemaining <= 0.15 ? 1 : (fractionRemaining <= 0.4 ? 2 : 3))
+        return "\(mode.rawValue)|\(readout ?? "")|\(ringStep)|\(band)|\(darkMenuBar)"
+    }
 }
 
 struct MenuBarLabel: View {
@@ -99,11 +110,25 @@ struct MenuBarLabel: View {
         }
     }
 
+    private final class RenderCache {
+        var key = ""
+        var image: NSImage?
+    }
+    private static let cache = RenderCache()
+
     private func renderedImage(for glyph: DialGlyph) -> NSImage? {
+        // Re-render only when the glyph's visible content changed — in time
+        // mode that's once a minute, in ring mode a few times an hour.
+        let key = glyph.cacheKey
+        if key == Self.cache.key, let cached = Self.cache.image {
+            return cached
+        }
         let renderer = ImageRenderer(content: glyph)
         renderer.scale = max(2, NSScreen.main?.backingScaleFactor ?? 2)
         guard let image = renderer.nsImage else { return nil }
         image.isTemplate = false
+        Self.cache.key = key
+        Self.cache.image = image
         return image
     }
 }

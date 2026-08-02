@@ -1,4 +1,5 @@
 import Foundation
+import AppKit
 import Combine
 
 enum DayMode: String, CaseIterable, Identifiable {
@@ -53,6 +54,21 @@ final class Ticker: ObservableObject {
     private var timer: Timer?
 
     private init() {
+        startTimer()
+        let center = NSWorkspace.shared.notificationCenter
+        center.addObserver(self, selector: #selector(displaysDidSleep),
+                           name: NSWorkspace.screensDidSleepNotification, object: nil)
+        center.addObserver(self, selector: #selector(displaysDidWake),
+                           name: NSWorkspace.screensDidWakeNotification, object: nil)
+    }
+
+    deinit {
+        timer?.invalidate()
+        NSWorkspace.shared.notificationCenter.removeObserver(self)
+    }
+
+    private func startTimer() {
+        guard timer == nil else { return }
         let timer = Timer(timeInterval: 1.0, repeats: true) { [weak self] _ in
             self?.now = Date()
         }
@@ -60,8 +76,17 @@ final class Ticker: ObservableObject {
         self.timer = timer
     }
 
-    deinit {
+    // Displays off means nobody can see the dial: stop the clock entirely,
+    // then restart it fresh on wake (the dial derives from absolute time,
+    // so there's nothing to rebase).
+    @objc private func displaysDidSleep() {
         timer?.invalidate()
+        timer = nil
+    }
+
+    @objc private func displaysDidWake() {
+        now = Date()
+        startTimer()
     }
 }
 

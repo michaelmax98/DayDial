@@ -9,6 +9,10 @@ as a ring. Sibling of BetterBattery — shares its machinery and conventions.
   explicit user preference carried over from BetterBattery.
 - **Menu bar glyph must be rendered offscreen via ImageRenderer** to an
   NSImage — the status item pipeline mangles live layered SwiftUI views.
+- **Efficiency is a feature** (explicit user requirement): the glyph
+  re-renders only when its `cacheKey` changes (ring angle quantized to
+  1/300th), and the 1 Hz Ticker pauses while displays sleep. Don't add
+  timers, disk writes, or per-tick allocations casually.
 - **Never change `CFBundleIdentifier`** (`com.daydial.app`): settings are
   keyed to it.
 - The in-place updater never hardcodes the bundle name — it installs whatever
