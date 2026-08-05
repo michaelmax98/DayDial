@@ -103,6 +103,8 @@ struct PanelView: View {
                         Text("\(Int((min(1, max(0, fraction)) * 100).rounded()))%")
                             .font(.system(size: 15, weight: .semibold, design: .rounded))
                             .monospacedDigit()
+                            .contentTransition(.numericText())
+                            .animation(.easeOut(duration: 0.6), value: Int(fraction * 1000))
                         Text("left")
                             .font(.system(size: 8, weight: .medium))
                             .foregroundStyle(.secondary)
@@ -180,12 +182,17 @@ struct PanelView: View {
             Text("\(Int((min(1, max(0, fraction)) * 100).rounded()))%")
                 .font(.system(size: 14, weight: .semibold, design: .rounded))
                 .monospacedDigit()
+                .contentTransition(.numericText())
+                .animation(.easeOut(duration: 0.6), value: Int(fraction * 1000))
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
                     Capsule().fill(Color.primary.opacity(0.10))
                     Capsule()
                         .fill(tint)
                         .frame(width: geo.size.width * CGFloat(min(1, max(0, fraction))))
+                        // Matches the hero ring, so every bar in the panel
+                        // glides on the 1 Hz tick instead of stepping.
+                        .animation(.easeOut(duration: 0.6), value: Int(fraction * 1000))
                 }
             }
             .frame(height: 3)
